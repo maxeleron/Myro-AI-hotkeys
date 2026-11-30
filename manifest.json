@@ -1,16 +1,15 @@
 {
   "name": "myro-ai-hotkeys",
   "description": "Use hotkeys to accelerate workflow in ChatGPT, Grok, Gemini.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "permissions": [
-    "activeTab",
-    "commands"
+    "activeTab"
   ],
   "content_scripts": [
     {
     "matches": ["https://chatgpt.com/*"],
       "css": ["app/chatgpt/chatgpt-styles.css"],
-      "js": ["app/chatgpt/chatgpt-script.js"],
+      "js": ["app/common-agi-script.js", "app/chatgpt/chatgpt-script.js"],
       "run_at": "document_end"
     },
     {
@@ -20,7 +19,7 @@
       "run_at": "document_end"
     },
     {
-    "matches": ["https://gemini.google.com/app*"],
+    "matches": ["https://gemini.google.com/*"],
       "css": ["app/gemini/gemini-styles.css"],
       "js": ["app/common-agi-script.js", "app/gemini/gemini-script.js"],
       "run_at": "document_end"
@@ -34,20 +33,6 @@
       "32": "app/icons/32.png",
       "48": "app/icons/48.png",
       "128": "app/icons/128.png"
-    }
-  },
-  "commands": {
-    "next-model": {
-      "suggested_key": {
-        "default": "Alt+A"
-      },
-      "description": "Next AI model"
-    },
-    "new-chat": {
-      "suggested_key": {
-        "default": "Alt+N"
-      },
-      "description": "New chat"
     }
   },
   "manifest_version": 3

@@ -89,8 +89,8 @@ main {
 
 .shortcuts-table td:first-child {
     font-family: monospace;
-    white-space: nowrap;
-    width: 115px;
+    white-space: normal;
+    width: 46%;
 }
 
 .shortcuts-table tr.custom td {
