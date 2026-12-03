@@ -8,12 +8,15 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
     line-height: 1.4;
-    color: #333;
-    background: #fff;
-    width: 320px;
-    min-height: 200px;
+    color: #1c2430;
+    width: 340px;
+    min-height: 280px;
     max-height: 600px;
-    overflow-y: auto;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 80% at 0% 0%, rgba(88, 140, 255, 0.1), transparent 55%),
+        radial-gradient(90% 70% at 100% 100%, rgba(140, 90, 255, 0.08), transparent 50%),
+        #f7f8fb;
 }
 
 header {
@@ -21,25 +24,73 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 8px 8px 16px;
-    border-bottom: 1px solid #e0e0e0;
-    background: #f8f9fa;
+    padding: 12px 12px 10px;
 }
 
-h1 {
-    font-size: 18px;
-    font-weight: 600;
-    color: #1a1a1a;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
 }
 
-.settings-btn {
+.brand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(28, 36, 48, 0.12);
+}
+
+h1 {
+    font-size: 15px;
+    font-weight: 650;
+    color: #161b22;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
     flex: 0 0 auto;
+}
+
+.lang {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #8b95a6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lang-btn {
+    border: none;
+    background: transparent;
+    color: #8b95a6;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding: 4px 2px;
+    border-radius: 6px;
+}
+
+.lang-btn.active {
+    color: #1c2430;
+}
+
+.lang-btn:hover {
+    color: #1c2430;
+}
+
+.settings-btn {
     width: 28px;
     height: 28px;
     padding: 0;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     background: transparent;
     color: #5c6570;
     cursor: pointer;
@@ -49,12 +100,14 @@ h1 {
 }
 
 .settings-btn:hover {
-    background: #e7e9ee;
-    color: #1a1a1a;
+    background: rgba(28, 36, 48, 0.06);
+    color: #1c2430;
 }
 
-.settings-btn:focus-visible {
-    outline: 2px solid #1e40af;
+.settings-btn:focus-visible,
+.lang-btn:focus-visible,
+.tab-btn:focus-visible {
+    outline: 2px solid #8eb0ff;
     outline-offset: 1px;
 }
 
@@ -66,83 +119,159 @@ h1 {
 
 .tabs {
     display: flex;
-    background: #f8f9fa;
-    border-bottom: 1px solid #e0e0e0;
+    gap: 4px;
+    margin: 0 12px 12px;
+    padding: 4px;
+    border-radius: 14px;
+    background: #e8ebf2;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .tab-btn {
     flex: 1;
-    padding: 12px 0;
-    background: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 4px;
     border: none;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #555;
+    border-radius: 10px;
+    background: transparent;
+    color: #8b93a1;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 650;
     cursor: pointer;
-    transition: all 0.2s ease;
+}
+
+.tab-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
 }
 
 .tab-btn:hover {
-    color: #222;
+    color: #5c6575;
 }
 
 .tab-btn.active {
-    color: #1e40af;
-    border-bottom: 3px solid #1e40af;
     background: #fff;
+    color: #3b6cff;
+    box-shadow: 0 2px 8px rgba(20, 30, 60, 0.12);
 }
 
 main {
-    padding: 16px;
+    padding: 0 12px 14px;
 }
 
-.shortcuts-table {
-    width: 100%;
-    border-collapse: collapse;
+.bento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hotkey-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(28, 36, 48, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 24px rgba(28, 36, 48, 0.06);
+    backdrop-filter: blur(14px);
+}
+
+.hotkey-card .action {
+    color: #1a1f29;
     font-size: 13px;
+    font-weight: 650;
+    text-align: right;
 }
 
-.shortcuts-table th,
-.shortcuts-table td {
-    padding: 9px 12px;
-    text-align: left;
-    border-bottom: 1px solid #e0e0e0;
-    vertical-align: top;
+.builtin {
+    margin-top: 16px;
 }
 
-.shortcuts-table th {
-    font-weight: 600;
-    color: #555;
-    background: #f8f9fa;
-    border-bottom: 2px solid #ddd;
+.builtin h2 {
+    margin-bottom: 6px;
+    color: #6b7380;
+    font-size: 12px;
+    font-weight: 650;
 }
 
-.shortcuts-table td:first-child {
-    font-family: monospace;
-    white-space: normal;
-    width: 46%;
+.builtin-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
 }
 
-.shortcuts-table tr.custom td {
-    color: #1e40af;
-    font-weight: 500;
+.builtin-scroll:hover {
+    scrollbar-color: #b7bec8 #eef0f4;
 }
 
-.shortcuts-table tr.builtin td {
-    color: #666;
+.builtin-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.builtin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 999px;
+}
+
+.builtin-scroll:hover::-webkit-scrollbar-track {
+    background: #eef0f4;
+}
+
+.builtin-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+.builtin-scroll:hover::-webkit-scrollbar-thumb {
+    background: #c5cad3;
+    background-clip: padding-box;
+}
+
+.builtin ul {
+    list-style: none;
+}
+
+.builtin li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 2px;
+    border-top: 1px solid rgba(28, 36, 48, 0.06);
+    color: #2a3140;
+    font-size: 12.5px;
+}
+
+.builtin .action {
+    color: #6b7380;
+    text-align: right;
+}
+
+.keys {
+    flex: 0 1 auto;
 }
 
 kbd {
     display: inline-block;
     padding: 2px 5px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     font-size: 11px;
-    font-weight: bold;
-    line-height: 1;
-    color: #444;
-    background: #f7f7f7;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #3a4250;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(28, 36, 48, 0.1);
+    border-radius: 6px;
     margin: 0 1px;
 }
-

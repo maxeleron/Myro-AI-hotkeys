@@ -1,8 +1,8 @@
 {
   "name": "myro-ai-hotkeys",
   "description": "Hotkeys for ChatGPT, Gemini, and Grok only. Access is limited to chatgpt.com, gemini.google.com, and grok.com.",
-  "version": "2026.12.3.2",
-  "version_name": "2026-12-03b",
+  "version": "2026.12.3.6",
+  "version_name": "2026-12-03f",
   "content_scripts": [
     {
     "matches": ["https://chatgpt.com/*"],

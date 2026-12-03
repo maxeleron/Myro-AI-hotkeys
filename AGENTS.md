@@ -26,11 +26,11 @@ There is no background script, options page, storage, or build step.
 
 ## Version
 
-Current version: **2026-12-03b**.
+Current version: **2026-12-03f**.
 
 The human version is `YYYY-MM-DD` plus one lowercase letter, `a` through `z`. It lives in `version_name`. The popup does not show it.
 
-Edge and Chrome reject letters and hyphens in `version`, so that field is four dot-separated integers: `YYYY.M.D.N`, with no leading zeros. `N` is the letter's place in the day: `a` is 1, `b` is 2, up to `z` is 26. The current pair is `2026-12-03b` / `2026.12.3.2`.
+Edge and Chrome reject letters and hyphens in `version`, so that field is four dot-separated integers: `YYYY.M.D.N`, with no leading zeros. `N` is the letter's place in the day: `a` is 1, `b` is 2, up to `z` is 26. The current pair is `2026-12-03f` / `2026.12.3.6`.
 
 Each agent run on the same calendar day increments the letter and `N`. A new day starts again at `a` and `N` = 1. Bump both fields together. Do not return to `0.0.x`.
 
@@ -80,9 +80,9 @@ Grok:
 
 ## Popup
 
-`app/app.js` is a static table. Builtin rows document each site's own shortcuts. `customShortcuts` is shared: `Alt+A` / `Ф` next model, `Alt+N` / `Т` new chat, `Alt+C` / `С` sidebar. Those rows match the handlers.
+`app/app.js` holds the shortcut lists. `customShortcuts` is shared: `Alt+A` / `Ф` next model, `Alt+N` / `Т` new chat, `Alt+C` / `С` sidebar. Those three render as glass cards. Builtin rows render under "Basic shortcuts" / "Базові клавіші" for the active tab. The lists match the handlers. Do not add a "Суперсили Myro" block.
 
-The header has a gear button (`.settings-btn`) at the top right. It is a stub: no click handler and no settings page yet. Do not put the version back in the popup.
+The header is the logo, "Myro Hotkeys", an EN · UA label switch, and a gear button (`.settings-btn`). The gear is a stub: no click handler and no settings page yet. EN · UA only changes popup labels. It does not change hotkeys. Do not put the version back in the popup.
 
 There is no `commands` key, no `permissions` key, and no service worker. Page hotkeys are content-script listeners only. Do not add `activeTab`: it makes Edge and Chrome show site access on the current tab, including YouTube.
 
