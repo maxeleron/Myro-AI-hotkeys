@@ -1,10 +1,8 @@
 {
   "name": "myro-ai-hotkeys",
-  "description": "Use hotkeys to accelerate workflow in ChatGPT, Grok, Gemini.",
-  "version": "0.0.3",
-  "permissions": [
-    "activeTab"
-  ],
+  "description": "Hotkeys for ChatGPT, Gemini, and Grok only. Access is limited to chatgpt.com, gemini.google.com, and grok.com.",
+  "version": "2026.12.3.2",
+  "version_name": "2026-12-03b",
   "content_scripts": [
     {
     "matches": ["https://chatgpt.com/*"],

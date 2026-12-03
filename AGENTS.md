@@ -12,7 +12,7 @@ Adds page-level hotkeys on generative-AI sites. A keydown listener (capture phas
 
 | Path | Role |
 | --- | --- |
-| `manifest.json` | MV3 manifest. Content scripts and popup. No `commands`. Version here is the extension version (0.0.3, same as the popup footer). |
+| `manifest.json` | MV3 manifest. Content scripts and popup. No `commands` and no `permissions`. Human version is `version_name`. |
 | `app/app.html`, `app/app.js`, `app/app.css` | Popup cheat sheet only. No `chrome.*` calls. |
 | `app/common-agi-script.js` | Shared `dispatchFullClick`, `queryFirst`, `eventToHotkey`, `registerHotkeys`, `cycleMenuOptions`. Must load before the site script. |
 | `app/grok/grok-script.js` | Grok hotkeys: next model, new chat, sidebar. |
@@ -23,6 +23,16 @@ Adds page-level hotkeys on generative-AI sites. A keydown listener (capture phas
 | `README.md` | Intent and roadmap. Checkboxes lag behind the code. |
 
 There is no background script, options page, storage, or build step.
+
+## Version
+
+Current version: **2026-12-03b**.
+
+The human version is `YYYY-MM-DD` plus one lowercase letter, `a` through `z`. It lives in `version_name`. The popup does not show it.
+
+Edge and Chrome reject letters and hyphens in `version`, so that field is four dot-separated integers: `YYYY.M.D.N`, with no leading zeros. `N` is the letter's place in the day: `a` is 1, `b` is 2, up to `z` is 26. The current pair is `2026-12-03b` / `2026.12.3.2`.
+
+Each agent run on the same calendar day increments the letter and `N`. A new day starts again at `a` and `N` = 1. Bump both fields together. Do not return to `0.0.x`.
 
 ## How a hotkey is registered
 
@@ -72,7 +82,9 @@ Grok:
 
 `app/app.js` is a static table. Builtin rows document each site's own shortcuts. `customShortcuts` is shared: `Alt+A` / `Ф` next model, `Alt+N` / `Т` new chat, `Alt+C` / `С` sidebar. Those rows match the handlers.
 
-There is no `commands` key and no service worker. Page hotkeys are content-script listeners only. `activeTab` is unused. Keep the manifest version and the popup footer on the same number.
+The header has a gear button (`.settings-btn`) at the top right. It is a stub: no click handler and no settings page yet. Do not put the version back in the popup.
+
+There is no `commands` key, no `permissions` key, and no service worker. Page hotkeys are content-script listeners only. Do not add `activeTab`: it makes Edge and Chrome show site access on the current tab, including YouTube.
 
 ## Do not change without a reason
 
